@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>W-MAss Web — DIET Dashboard</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Icons (optional) -->
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SPLASH (appears briefly on load) -->
+  <div id="splash" class="splash">
+    <div class="splash-card">
+      <div class="logo">W-MAss</div>
+      <div class="splash-sub">Weight Monitor Assistant</div>
+    </div>
+  </div>
+
+  <!-- NAV / SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="user-block">
+      <div id="avatar" class="avatar">U</div>
+      <div class="user-info">
+        <div id="usernameDisplay">Tamu</div>
+        <small id="userRole">Pengguna</small>
+      </div>
+    </div>
+
+
+
+    <nav class="nav">
+      <a href="#home" class="nav-link active" data-target="home"><i class="bx bx-home"></i> Beranda</a>
+      <a href="#panduan" class="nav-link" data-target="panduan"><i class="bx bx-info-circle"></i> Panduan</a>
+      <a href="#registerUser" class="nav-link" data-target="registerUser"><i class="bx bx-user-plus"></i> Daftar User</a>
+      <a href="#selectUser" class="nav-link" data-target="selectUser"><i class="bx bx-user-check"></i> Pilih User</a>
+      <a href="#inputBerat" class="nav-link" data-target="inputBerat"><i class="bx bx-plus"></i> Input Berat</a>
+      <a href="#dataHarian" class="nav-link" data-target="dataHarian"><i class="bx bx-list-ul"></i> Data Harian</a>
+      <a href="#stats" class="nav-link" data-target="stats"><i class="bx bx-bar-chart"></i> Statistik</a>
+      <a href="#timbang" class="nav-link" data-target="timbang"><i class="bx bx-scale"></i> Timbangan</a>
+      <a href="#grafik" class="nav-link" data-target="grafik"><i class="bx bx-line-chart"></i> Grafik</a>
+      <a href="#jadwal" class="nav-link" data-target="jadwal"><i class="bx bx-calendar"></i> Jadwal</a>
+      <a href="#profil" class="nav-link" data-target="profil"><i class="bx bx-user"></i> Profil</a>
+      <a href="#" id="logoutBtn" class="nav-link" data-target=""><i class="bx bx-log-out"></i> Logout</a>
+    </nav>
+
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <!-- HOME -->
+    <section id="home" class="page hidden">
+      <header class="page-header">
+        <h1>Dashboard Utama</h1>
+        <p>Analisis derivatif mingguan untuk memantau perubahan berat badan.</p>
+      </header>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Berat Terakhir</h4>
+          <div class="big" id="latestWeight">- kg</div>
+        </div>
+        <div class="card">
+          <h4>BMI</h4>
+          <div class="big" id="latestBMI">-</div>
+        </div>
+        <div class="card">
+          <h4>Trend Mingguan</h4>
+          <div class="big" id="trendText">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMBANG (list only) -->
+    <section id="timbang" class="page hidden">
+      <header><h2>Riwayat Timbangan</h2></header>
+
+      <div class="table-wrap">
+        <table id="historyTable">
+          <thead>
+            <tr><th>No</th><th>Tanggal</th><th>Berat (kg)</th><th>Δ (kg)</th><th>Catatan</th><th>Aksi</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GRAFIK -->
+    <section id="grafik" class="page hidden">
+      <header><h2>Grafik Perkembangan</h2></header>
+      <div class="chart-card">
+        <canvas id="weightChart" height="120"></canvas>
+      </div>
+
+      <div class="panel small">
+        <h4>Pengaturan Grafik</h4>
+        <label>Periode</label>
+        <select id="periodSelect">
+          <option value="all">Semua</option>
+          <option value="30">30 hari</option>
+          <option value="90">90 hari</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- PANDUAN -->
+    <section id="panduan" class="page hidden">
+      <header><h2>Panduan Penggunaan</h2></header>
+      <div class="panel">
+        <h3>Selamat Datang di W-MAss</h3>
+        <p>Weight Monitor Assistant adalah aplikasi untuk memantau perubahan berat badan Anda secara efektif.</p>
+        <ol>
+          <li><strong>Beranda:</strong> Lihat ringkasan berat terakhir, BMI, dan trend mingguan.</li>
+          <li><strong>Timbangan:</strong> Lihat riwayat data berat badan yang telah dicatat.</li>
+          <li><strong>Grafik:</strong> Visualisasikan perkembangan berat badan dalam bentuk grafik.</li>
+          <li><strong>Jadwal:</strong> Lihat jadwal timbang yang telah ditentukan.</li>
+          <li><strong>Profil:</strong> Atur informasi pribadi seperti nama, tinggi, dan berat yang diinginkan.</li>
+        </ol>
+        <p>Tips: Pantau data timbangan secara rutin untuk hasil yang akurat.</p>
+      </div>
+    </section>
+
+    <!-- JADWAL -->
+    <section id="jadwal" class="page hidden">
+      <header><h2>Jadwal Timbang</h2></header>
+      <div class="panel">
+        <p>Daftar jadwal timbang yang diberikan admin (contoh lokal untuk demo).</p>
+        <ul id="scheduleList"></ul>
+      </div>
+    </section>
+
+    <!-- PROFIL -->
+    <section id="profil" class="page hidden">
+      <header><h2>Profil</h2></header>
+      <div class="panel">
+        <label>Nama</label>
+        <input id="profileName" type="text" />
+        <label>Tinggi (cm)</label>
+        <input id="profileHeight" type="number" />
+        <label>Berat yang Diinginkan (kg)</label>
+        <input id="profileDesiredWeight" type="number" step="0.1" />
+        <label>Email</label>
+        <input id="profileEmail" type="email" />
+        <div class="form-actions">
+          <button id="saveProfile" class="btn primary">Simpan Profil</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER USER -->
+    <section id="registerUser" class="page hidden">
+      <header><h2>Daftar User</h2></header>
+      <div class="panel">
+        <label>Nama lengkap</label>
+        <input id="name" placeholder="Nama lengkap">
+        <label>Tinggi (cm)</label>
+        <input id="height" type="number" placeholder="Tinggi (cm)">
+        <label>Target berat akhir (kg)</label>
+        <input id="target" type="number" placeholder="Target berat akhir (kg)">
+        <div class="form-actions">
+          <button id="registerUserBtn" class="btn primary">Daftar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECT USER -->
+    <section id="selectUser" class="page hidden">
+      <header><h2>Pilih User</h2></header>
+      <div class="panel">
+        <label>Pilih User</label>
+        <select id="userSelect" onchange="switchUser()"></select>
+      </div>
+    </section>
+
+    <!-- INPUT BERAT -->
+    <section id="inputBerat" class="page hidden">
+      <header><h2>Input Berat Badan Harian</h2></header>
+      <div class="panel">
+        <label>Berat hari ini (kg)</label>
+        <input id="dailyWeight" type="number" placeholder="Berat hari ini (kg)">
+        <label>Berat yang diinginkan minggu ini (kg)</label>
+        <input id="desiredWeight" type="number" placeholder="Berat yang diinginkan minggu ini (kg)">
+        <label>Tanggal</label>
+        <input id="date" type="date">
+        <div class="form-actions">
+          <button id="addDailyWeightBtn" class="btn primary">Tambahkan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA HARIAN -->
+    <section id="dataHarian" class="page hidden">
+      <header><h2>Data Harian</h2></header>
+      <div class="panel">
+        <div id="dailyList">Belum ada data.</div>
+      </div>
+    </section>
+
+    <!-- BMI & PENURUNAN -->
+    <section id="stats" class="page hidden">
+      <header><h2>Statistik Berat Badan</h2></header>
+      <div class="panel">
+        <div id="statsContent">Belum ada data.</div>
+      </div>
+    </section>
+
+
+
+  <!-- SMALL TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- MODALS -->
+  <!-- Success Modal -->
+  <div id="successModal" class="modal hidden">
+    <div class="modal-card success-modal">
+      <div class="success-content">
+        <div class="success-icon">
+          <i class="bx bx-check"></i>
+        </div>
+        <h3 id="successTitle">Berhasil!</h3>
+        <p id="successMessage">Operasi berhasil dilakukan.</p>
+        <button id="successOkBtn" class="btn primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+</html>
